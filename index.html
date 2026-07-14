@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo da Tabuada</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.caixa{
+background:white;
+padding:30px;
+border-radius:20px;
+width:350px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+animation:entrada .8s;
+}
+
+h1{
+color:#2563eb;
+}
+
+#pergunta{
+font-size:30px;
+margin:20px 0;
+color:#111;
+}
+
+input{
+width:80%;
+padding:12px;
+font-size:20px;
+text-align:center;
+border:2px solid #2563eb;
+border-radius:10px;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+font-size:18px;
+background:#22c55e;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#16a34a;
+}
+
+#mensagem{
+margin-top:15px;
+font-size:20px;
+font-weight:bold;
+}
+
+#pontos{
+margin-top:20px;
+font-size:22px;
+color:#111;
+}
+
+@keyframes entrada{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="caixa">
+
+<h1>🎮 Jogo da Tabuada</h1>
+
+<div id="pergunta"></div>
+
+<input type="number" id="resposta" placeholder="Resposta">
+
+<br>
+
+<button onclick="verificar()">
+Responder
+</button>
+
+<div id="mensagem"></div>
+
+<div id="pontos">
+Pontos: 0
+</div>
+
+</div>
+
+<script>
+
+let pontos=0;
+
+let n1;
+let n2;
+let correta;
+
+function novaPergunta(){
+
+n1=Math.floor(Math.random()*10)+1;
+
+n2=Math.floor(Math.random()*10)+1;
+
+correta=n1*n2;
+
+document.getElementById("pergunta").innerHTML=n1+" × "+n2+" = ?";
+
+document.getElementById("resposta").value="";
+
+document.getElementById("mensagem").innerHTML="";
+
+}
+
+function verificar(){
+
+let r=Number(document.getElementById("resposta").value);
+
+if(r===correta){
+
+pontos++;
+
+document.getElementById("mensagem").style.color="green";
+
+document.getElementById("mensagem").innerHTML="✅ Correto!";
+
+}else{
+
+document.getElementById("mensagem").style.color="red";
+
+document.getElementById("mensagem").innerHTML="❌ Errado! Era "+correta;
+
+}
+
+document.getElementById("pontos").innerHTML="Pontos: "+pontos;
+
+setTimeout(novaPergunta,1000);
+
+}
+
+novaPergunta();
+
+</script>
+
+</body>
+</html>
